@@ -27,6 +27,15 @@ echo "SECRET_KEY=$(openssl rand -base64 42)" >> .env
 
 其余配置默认指向 localhost，无需修改。
 
+**注意**：如果本机 6379 端口已被其他 Redis 占用，需在 `middleware.env` 中修改：
+```
+EXPOSE_REDIS_PORT=6380
+```
+同时在 `api/.env` 中加上：
+```
+REDIS_PORT=6380
+```
+
 ## 第三步：数据库迁移
 
 ```bash
